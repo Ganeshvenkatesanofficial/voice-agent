@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Circuit · Voice room</title>
+  <title>Agent · Voice room</title>
   <link rel="stylesheet" href="/assets/room.css">
 </head>
 <body>
   <main>
     <header class="top">
-      <div class="brand"><span class="mark" aria-hidden="true"></span>Circuit</div>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Agent</div>
       <div id="connection" class="connection"><span></span><span id="connection-text">Ready to join</span></div>
     </header>
     <div class="room-grid">
@@ -18,15 +18,15 @@
           <h1 id="room-title">Voice room</h1>
           <span id="count" class="count" hidden></span>
         </div>
-        <div class="circuit-card" data-state="quiet" id="circuit-card">
+        <div class="agent-card" data-state="quiet" id="agent-card">
           <div class="orbit" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <div><strong>Circuit</strong><p id="agent-state" aria-live="polite">Joins when you enter</p></div>
+          <div><strong>Agent</strong><p id="agent-state" aria-live="polite">Joins when you enter</p></div>
         </div>
         <ul class="people" id="people" aria-label="Participants"></ul>
         <form id="join-form" class="join" action="/join" method="post">
           <label for="name">Your name</label>
           <div class="join-row"><input id="name" name="name" required maxlength="32" autocomplete="given-name" placeholder="Enter your name"><button class="primary" type="submit">Join room</button></div>
-          <p class="mic-note">Circuit transcribes the room while you’re connected.</p>
+          <p class="mic-note">Agent transcribes the room while you’re connected.</p>
           <noscript><p class="notice" data-error>Open the original invite in a browser with JavaScript enabled.</p></noscript>
         </form>
         <div id="controls" class="controls" hidden>
@@ -45,6 +45,6 @@
       </section>
     </div>
   </main>
-  <!-- Circuit join script -->
+  <!-- Agent join script -->
 </body>
 </html>

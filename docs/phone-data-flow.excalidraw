@@ -31,9 +31,9 @@
       "locked": false,
       "fontFamily": 1,
       "fontSize": 40,
-      "text": "Circuit phone call data flow",
-      "originalText": "Circuit phone call data flow",
-      "rawText": "Circuit phone call data flow",
+      "text": "Agent phone call data flow",
+      "originalText": "Agent phone call data flow",
+      "rawText": "Agent phone call data flow",
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
@@ -41,7 +41,7 @@
       "lineHeight": 1.25
     },
     {
-      "id": "circuit-boundary",
+      "id": "agent-boundary",
       "type": "rectangle",
       "x": 651,
       "y": 200,
@@ -97,9 +97,9 @@
       "locked": false,
       "fontFamily": 1,
       "fontSize": 15,
-      "text": "CIRCUIT BACKEND",
-      "originalText": "CIRCUIT BACKEND",
-      "rawText": "CIRCUIT BACKEND",
+      "text": "AGENT BACKEND",
+      "originalText": "AGENT BACKEND",
+      "rawText": "AGENT BACKEND",
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
@@ -742,7 +742,7 @@
       "lineHeight": 1.25
     },
     {
-      "id": "circuit",
+      "id": "agent",
       "type": "rectangle",
       "x": 661,
       "y": 239,
@@ -757,7 +757,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": {
@@ -773,7 +773,7 @@
       "locked": false
     },
     {
-      "id": "circuit-icon-0",
+      "id": "agent-icon-0",
       "type": "line",
       "x": 683,
       "y": 303,
@@ -788,7 +788,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -829,7 +829,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-icon-1",
+      "id": "agent-icon-1",
       "type": "line",
       "x": 688,
       "y": 299,
@@ -844,7 +844,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -873,7 +873,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-icon-2",
+      "id": "agent-icon-2",
       "type": "line",
       "x": 698,
       "y": 299,
@@ -888,7 +888,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -917,7 +917,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-icon-3",
+      "id": "agent-icon-3",
       "type": "line",
       "x": 688,
       "y": 318,
@@ -932,7 +932,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -961,7 +961,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-icon-4",
+      "id": "agent-icon-4",
       "type": "line",
       "x": 698,
       "y": 318,
@@ -976,7 +976,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -1005,7 +1005,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-icon-5",
+      "id": "agent-icon-5",
       "type": "line",
       "x": 688,
       "y": 308,
@@ -1020,7 +1020,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -1053,7 +1053,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-icon-6",
+      "id": "agent-icon-6",
       "type": "line",
       "x": 695,
       "y": 314,
@@ -1068,7 +1068,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -1097,7 +1097,7 @@
       "endArrowhead": null
     },
     {
-      "id": "circuit-title",
+      "id": "agent-title",
       "type": "text",
       "x": 718,
       "y": 296,
@@ -1112,7 +1112,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,
@@ -1126,9 +1126,9 @@
       "locked": false,
       "fontFamily": 1,
       "fontSize": 23,
-      "text": "Circuit worker",
-      "originalText": "Circuit worker",
-      "rawText": "Circuit worker",
+      "text": "Agent worker",
+      "originalText": "Agent worker",
+      "rawText": "Agent worker",
       "textAlign": "left",
       "verticalAlign": "top",
       "containerId": null,
@@ -1136,7 +1136,7 @@
       "lineHeight": 1.25
     },
     {
-      "id": "circuit-sub",
+      "id": "agent-sub",
       "type": "text",
       "x": 718,
       "y": 328,
@@ -1151,7 +1151,7 @@
       "roughness": 1,
       "opacity": 100,
       "groupIds": [
-        "circuit-group"
+        "agent-group"
       ],
       "frameId": null,
       "roundness": null,

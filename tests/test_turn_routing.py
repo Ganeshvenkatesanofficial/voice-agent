@@ -31,7 +31,7 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
     async def test_idle_partial_requires_a_direct_address(self):
         room, guest = self.idle_room()
 
-        await room.consider(guest, 0, monotonic(), 'Bob, we should ask Circuit for the time', False)
+        await room.consider(guest, 0, monotonic(), 'Bob, we should ask Agent for the time', False)
 
         room.client.post.assert_not_called()
         self.assertIsNone(room.exchange.owner)
@@ -39,17 +39,17 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
     async def test_address_cannot_start_early_when_another_request_is_pending(self):
         room, guest = self.idle_room()
         other = room.add('Bob')
-        room.begin_exchange(other, [], 0, 'Circuit, tell us a story.')
+        room.begin_exchange(other, [], 0, 'Agent, tell us a story.')
 
-        await room.consider(guest, 0, monotonic(), 'Circuit, can you help me', False)
+        await room.consider(guest, 0, monotonic(), 'Agent, can you help me', False)
 
         room.client.post.assert_not_called()
         self.assertIs(room.exchange.owner, other)
 
     async def test_early_reply_audio_waits_for_final_confirmation(self):
         room, guest = self.idle_room(decision('answer', .91, .02), decision('answer', .92, .01))
-        request = 'Circuit, what is the capital of Japan?'
-        await room.consider(guest, 0, monotonic(), 'Circuit, what is the capital', False)
+        request = 'Agent, what is the capital of Japan?'
+        await room.consider(guest, 0, monotonic(), 'Agent, what is the capital', False)
         exchange = room.exchange
         exchange.native_request = request
         exchange.pending_reply = 'Tokyo.'
@@ -71,13 +71,13 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_rejected_early_route_discards_its_sdk_session_and_output(self):
         room, guest = self.idle_room(decision('answer', .91, .02), decision('answer', .91, .01, direct_address=.72))
-        await room.consider(guest, 0, monotonic(), 'Circuit, can you check', False)
+        await room.consider(guest, 0, monotonic(), 'Agent, can you check', False)
         exchange = room.exchange
         exchange.input_started = True
         exchange.pending_reply = 'I can help.'
         room.warm_exchange = Mock()
 
-        room.transcript_event(guest, {'event': 'transcript.final', 'text': 'Circuit, can you check is what she asked yesterday.'})
+        room.transcript_event(guest, {'event': 'transcript.final', 'text': 'Agent, can you check is what she asked yesterday.'})
         await asyncio.gather(*room.tasks)
 
         self.assertIsNone(room.exchange)
@@ -90,7 +90,7 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
         room.exchange = Exchange(warmed=True)
         requester = room.add('Alice')
         guest = room.add('Bob')
-        room.begin_exchange(requester, [], 0, 'Circuit, tell us a story.')
+        room.begin_exchange(requester, [], 0, 'Agent, tell us a story.')
         room.exchange.last_reply_packet = monotonic()
         return room, guest
 
@@ -101,11 +101,11 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
         )
         generation = room.generation
 
-        await room.consider(guest, 0, monotonic(), 'Circuit, separate question', False)
+        await room.consider(guest, 0, monotonic(), 'Agent, separate question', False)
         self.assertEqual(room.generation, generation)
         self.assertEqual(len(room.queued), 0)
 
-        await room.consider(guest, 0, monotonic(), 'Circuit, separate question. What is nine plus seven?', True)
+        await room.consider(guest, 0, monotonic(), 'Agent, separate question. What is nine plus seven?', True)
         self.assertEqual(room.generation, generation)
         self.assertEqual(len(room.queued), 1)
 
@@ -128,7 +128,7 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
         room, guest = self.speaking_room(decision('answer', .506, .305, queue=.28))
         generation = room.generation
 
-        await room.consider(guest, 0, monotonic(), 'Circuit, separate question, nine plus seven?', True)
+        await room.consider(guest, 0, monotonic(), 'Agent, separate question, nine plus seven?', True)
 
         self.assertEqual(room.generation, generation)
         self.assertEqual(len(room.queued), 1)
@@ -145,8 +145,8 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_native_name_or_previous_request_does_not_unlock_playback(self):
         room, guest = self.speaking_room()
-        room.begin_exchange(guest, [], 0, 'Circuit, tell us a story about a mountain rescue.')
-        for transcript in ('सर्किट।', 'Circuit, tell us a story about a lighthouse.'):
+        room.begin_exchange(guest, [], 0, 'Agent, tell us a story about a mountain rescue.')
+        for transcript in ('सर्किट।', 'Agent, tell us a story about a lighthouse.'):
             room.exchange.native_request = transcript
             room.confirm_native_request(room.exchange)
             self.assertTrue(room.exchange.awaiting_user)
@@ -160,15 +160,15 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(matches_request('सर्किट, कल की मीटिंग कितने बजे है?', 'कल की मीटिंग कितने बजे है।'))
 
     def test_queued_request_can_use_digits_in_the_sdk_transcript(self):
-        self.assertTrue(matches_request('Circuit, separate question, nine plus seven.', 'Separate question. 9 + 7.'))
-        self.assertFalse(matches_request('Circuit, separate question, nine plus seven.', 'Separate question. 9 + 5.'))
+        self.assertTrue(matches_request('Agent, separate question, nine plus seven.', 'Separate question. 9 + 7.'))
+        self.assertFalse(matches_request('Agent, separate question, nine plus seven.', 'Separate question. 9 + 5.'))
 
     def test_same_request_can_omit_conversational_framing(self):
         self.assertTrue(matches_request(
-            'Hey Circuit, quick question, what is nine plus seven, please?', "What's 9 + 7?",
+            'Hey Agent, quick question, what is nine plus seven, please?', "What's 9 + 7?",
         ))
         self.assertTrue(matches_request(
-            'Circuit, tell me a short joke, if you can.', 'Tell me a short joke.',
+            'Agent, tell me a short joke, if you can.', 'Tell me a short joke.',
         ))
 
     def test_match_rejects_a_missing_number_changed_operator_or_negation(self):
@@ -182,8 +182,8 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_similar_retired_question_does_not_confirm_the_new_turn(self):
         room, caller = self.idle_room()
-        old = 'Circuit, tell me about cats in a short sentence.'
-        new = 'Circuit, tell me about bats in a short sentence.'
+        old = 'Agent, tell me about cats in a short sentence.'
+        new = 'Agent, tell me about bats in a short sentence.'
         room.begin_exchange(caller, [], 0, old)
         exchange = room.exchange
         exchange.native_request = old
@@ -210,21 +210,21 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
 
         for _ in range(20):
             room.append_line('Bob', 'Another topic.')
-        room.begin_exchange(bob, [], 0, 'Circuit, what time is the pickup?')
+        room.begin_exchange(bob, [], 0, 'Agent, what time is the pickup?')
 
         self.assertIs(room.exchange, session)
         self.assertIn('Alice: Bob, the pickup is at six.', room.live_memory('20261129/samvaad-call', ''))
 
     async def test_memory_tool_requires_auth_and_a_matching_live_interaction(self):
         browser, alice = self.idle_room()
-        browser.values['CIRCUIT_MEMORY_TOOL_KEY'] = 'test-key'
+        browser.values['AGENT_MEMORY_TOOL_KEY'] = 'test-key'
         browser.exchange.interaction_id = 'browser-call'
-        browser.begin_exchange(alice, [], 0, 'Circuit, can you help?')
+        browser.begin_exchange(alice, [], 0, 'Agent, can you help?')
         browser.append_line('Alice', 'Browser conversation.')
         phone, bob = self.idle_room()
         bob.name = 'Bob'
         phone.exchange.interaction_id = 'phone-call'
-        phone.begin_exchange(bob, [], 0, 'Circuit, can you help?')
+        phone.begin_exchange(bob, [], 0, 'Agent, can you help?')
         phone.append_line('Bob', 'Phone conversation.')
 
         state = SimpleNamespace(room=browser, phone_room=phone)
@@ -248,7 +248,7 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
         phone, caller = self.idle_room()
         caller.name = 'Caller 1'
         phone.exchange.interaction_id = 'phone-call'
-        phone.begin_exchange(caller, [], 0, 'Circuit, where does the notebook go?')
+        phone.begin_exchange(caller, [], 0, 'Agent, where does the notebook go?')
         phone.append_line('Caller 1', 'Locker forty-seven.')
         registered = asyncio.Event()
 
@@ -263,8 +263,8 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
                 register_room(None)
 
         values = {
-            'CIRCUIT_PHONE_ROOM': 'private-phone-room',
-            'CIRCUIT_MEMORY_TOOL_KEY': 'test-key',
+            'AGENT_PHONE_ROOM': 'private-phone-room',
+            'AGENT_MEMORY_TOOL_KEY': 'test-key',
             'SARVAM_MODEL_API_KEY': 'test-model-key',
             'SARVAM_APP_VERSION': '9',
         }

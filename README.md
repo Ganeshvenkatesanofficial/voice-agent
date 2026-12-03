@@ -1,12 +1,12 @@
-# Circuit
+# Agent
 
 A voice sidekick for phone calls in India. Think Claude for meetings, but for phone calls.
 
 ## Why
 
 - In India, long calls are common and a lot of business gets done over the phone. Decisions and details often stay in the conversation.
-- People want to talk to each other. Circuit joins the call, listens throughout, and stays quiet until it has a reason to speak.
-- Anyone on the call can ask Circuit a question and hear the answer. The goal is for Circuit to transcribe the call, remember what people said, and ask follow-up questions when needed.
+- People want to talk to each other. Agent joins the call, listens throughout, and stays quiet until it has a reason to speak.
+- Anyone on the call can ask Agent a question and hear the answer. The goal is for Agent to transcribe the call, remember what people said, and ask follow-up questions when needed.
 
 The prototype runs in a browser room or a configured LiveKit dial-in room. It keeps a speaker-labeled transcript in memory while the room is occupied.
 
@@ -42,23 +42,23 @@ Set `SARVAM_APP_VERSION` if you want to pin a committed agent version.
 ### Browser room
 
 ```sh
-python -m uvicorn circuit:app --host 127.0.0.1 --port 8765 --workers 1
+python -m uvicorn voice_agent:app --host 127.0.0.1 --port 8765 --workers 1
 ```
 
-Open the printed invite path on `http://127.0.0.1:8765`. Join, enable your mic, and ask Circuit a question.
+Open the printed invite path on `http://127.0.0.1:8765`. Join, enable your mic, and ask Agent a question.
 
 ### Phone room
 
-Route a LiveKit SIP phone number to `circuit-phone-test` with a direct dispatch rule. Add `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` to `.env`.
+Route a LiveKit SIP phone number to `agent-phone-test` with a direct dispatch rule. Add `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` to `.env`.
 
 ```sh
-python phone_bridge.py --room circuit-phone-test
+python phone_bridge.py --room agent-phone-test
 ```
 
-Wait for Circuit to join the room, then dial in and enter the PIN if configured. For live transcript recall, follow the [phone memory setup](docs/sarvam-memory-mcp-handoff.md#enable-live-memory-on-the-phone-worker).
+Wait for Agent to join the room, then dial in and enter the PIN if configured. For live transcript recall, follow the [phone memory setup](docs/sarvam-memory-mcp-handoff.md#enable-live-memory-on-the-phone-worker).
 
 ## Phone call data flow
 
-![Circuit phone call data flow](docs/phone-data-flow.svg)
+![Agent phone call data flow](docs/phone-data-flow.svg)
 
 [Edit the diagram in Excalidraw](docs/phone-data-flow.excalidraw)

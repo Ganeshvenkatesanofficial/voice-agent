@@ -84,7 +84,7 @@ def load_config(*extra_names):
         "SARVAM_VOICE_AGENTS_API_KEY",
         "SARVAM_MODEL_API_KEY",
         "SARVAM_APP_VERSION",
-        "CIRCUIT_CONTEXT_VARIABLES",
+        "AGENT_CONTEXT_VARIABLES",
         *extra_names,
     )
     values = {}

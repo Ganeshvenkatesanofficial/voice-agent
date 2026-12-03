@@ -1,4 +1,4 @@
-"""Conference audio relay and Sarvam voice worker for the Circuit pilot."""
+"""Conference audio relay and Sarvam voice worker for the Agent pilot."""
 
 import asyncio
 import base64
@@ -44,7 +44,7 @@ NO_REPLY_TIMEOUT_SECONDS = 14
 MAX_PENDING_REPLY_PACKETS = 50
 ASSISTANT_ID = 0
 MAX_GUESTS = 3
-AGENT_NAMES = {'circuit', 'सर्किट', 'सरकिट'}
+AGENT_NAMES = {'agent', 'सर्किट', 'सरकिट'}
 ADDRESS_GREETING = {'hey', 'hi', 'hello', 'हे', 'अरे', 'सुनो'}
 REQUEST_LEAD_INS = (('quick', 'question'), ('separate', 'question'), ('one', 'more', 'question'), ('by', 'the', 'way'))
 REQUEST_TAILS = (('if', 'you', 'can'), ('please',), ('thanks',), ('thank', 'you'))
@@ -64,24 +64,24 @@ QUESTIONS = {
     'turn': {
         'type': 'choice',
         'instructions': (
-            'Decide what the meeting assistant Circuit should do about the current utterance. '
+            'Decide what the meeting assistant Agent should do about the current utterance. '
             'Infer the addressee from who spoke, the live reply and the recent dialogue. '
-            'People can naturally interrupt or address Circuit without naming it. '
-            'A separate question addressed to Circuit waits for the current reply, even if spoken over it. '
+            'People can naturally interrupt or address Agent without naming it. '
+            'A separate question addressed to Agent waits for the current reply, even if spoken over it. '
             'Classify only the words actually heard when the utterance is incomplete.'
         ),
         'criteria': {
             'quiet': 'This is human-to-human talk, an acknowledgment, a quote, or has an unclear addressee.',
-            'answer': 'Circuit is quiet, and the speaker directly asks Circuit a question, asks it to act or remember something, or continues an exchange with Circuit.',
-            'interrupt': 'The speaker clearly corrects, changes, or asks to pause the specific answer Circuit is giving.',
-            'queue': 'Circuit is speaking, and the speaker asks Circuit a separate question or requests a new task.',
+            'answer': 'Agent is quiet, and the speaker directly asks Agent a question, asks it to act or remember something, or continues an exchange with Agent.',
+            'interrupt': 'The speaker clearly corrects, changes, or asks to pause the specific answer Agent is giving.',
+            'queue': 'Agent is speaking, and the speaker asks Agent a separate question or requests a new task.',
         },
     },
     'correction': {
         'type': 'noul',
         'instructions': (
-            'While Circuit is talking, is this an intentional correction, redirection, or request to pause '
-            'Circuit’s current answer? A new question, brief agreement, filler, or words addressed to another '
+            'While Agent is talking, is this an intentional correction, redirection, or request to pause '
+            'Agent’s current answer? A new question, brief agreement, filler, or words addressed to another '
             'human count as no. An incomplete phrase must already express the correction.'
         ),
     },
@@ -89,9 +89,9 @@ QUESTIONS = {
 CONFIRM_DIRECT_ADDRESS = {
     'type': 'noul',
     'instructions': (
-        'Is the whole completed utterance a direct request to the meeting assistant Circuit in the current room? '
+        'Is the whole completed utterance a direct request to the meeting assistant Agent in the current room? '
         'Read through the last words. A quote or an account of what another person asked counts as no, even if the quoted '
-        'words begin with an apparent request to Circuit. References to the exact words someone said report earlier speech. '
+        'words begin with an apparent request to Agent. References to the exact words someone said report earlier speech. '
         'Ignore transcript punctuation between the quoted words and the surrounding sentence. '
         'Requests to another person also count as no.'
     ),
@@ -225,8 +225,8 @@ class Room:
         self.values = values
         self.client = client
         self.decision_log = decision_log
-        self.early_idle_audio = os.environ.get('CIRCUIT_EARLY_IDLE_AUDIO') == '1'
-        self.key = os.environ.get('CIRCUIT_ROOM_KEY') or secrets.token_urlsafe(24)
+        self.early_idle_audio = os.environ.get('AGENT_EARLY_IDLE_AUDIO') == '1'
+        self.key = os.environ.get('AGENT_ROOM_KEY') or secrets.token_urlsafe(24)
         self.guests = {}
         self.timeline = deque(maxlen=1000)
         self.events = deque(maxlen=40)
@@ -243,7 +243,7 @@ class Room:
         def done(finished):
             self.tasks.discard(finished)
             if not finished.cancelled() and finished.exception():
-                logging.getLogger('circuit').warning('Room task failed (%s)', type(finished.exception()).__name__)
+                logging.getLogger('agent').warning('Room task failed (%s)', type(finished.exception()).__name__)
 
         task.add_done_callback(done)
         return task
@@ -270,12 +270,12 @@ class Room:
         try:
             self.decision_log.write(json.dumps(entry) + '\n')
         except OSError:
-            LOG.warning('Could not write Circuit decision log')
+            LOG.warning('Could not write Agent decision log')
 
     def status(self, state):
         exchange = self.exchange
         with_name = exchange.owner.name if exchange and exchange.owner else ''
-        self.broadcast({'type': 'circuit', 'state': state, 'with': with_name})
+        self.broadcast({'type': 'agent', 'state': state, 'with': with_name})
 
     def add(self, name, *, muted=False):
         available = next((n for n in range(1, MAX_GUESTS + 1) if n not in self.guests), None)
@@ -435,7 +435,7 @@ class Room:
         confirming = bool(final and exchange and exchange.provisional and exchange.owner is guest
                           and exchange.utterance == utterance)
         state = {
-            'assistant': 'Circuit', 'assistant_is_speaking': speaking,
+            'assistant': 'Agent', 'assistant_is_speaking': speaking,
             'assistant_current_reply': exchange.latest_reply[-650:] if exchange else '',
             'conversation_partner': exchange.owner.name if exchange and exchange.owner and not confirming else '',
             'recent_turns': [f"{line['speaker']}: {line['text']}" for line in list(self.timeline)[-7:]],
@@ -456,7 +456,7 @@ class Room:
             correction = answers['correction']['noul']
             direct_address = answers['direct_address']['noul'] if confirming else None
         except (httpx.HTTPError, KeyError, ValueError):
-            self.notice('Circuit could not classify a turn.')
+            self.notice('Agent could not classify a turn.')
             if final:
                 self.record_decision_event('classification_failed', seat=guest.id, utterance=utterance)
                 if confirming and self.exchange is exchange and exchange.generation == generation and exchange.provisional:
@@ -488,7 +488,7 @@ class Room:
                 confident_correction = probability >= .58 if final else probability >= .78 and correction >= .75
                 if choice == 'interrupt' and confident_correction:
                     guest.handled = utterance
-                    self.notice(f'Circuit yielded to {guest.name} · {elapsed} ms turn decision.')
+                    self.notice(f'Agent yielded to {guest.name} · {elapsed} ms turn decision.')
                     self.begin_exchange(guest, self.buffer(guest, start), utterance, text, final=final, interrupt=True)
                     action = 'interrupt'
                 # Both labels describe the same new request while playback is active.
@@ -511,7 +511,7 @@ class Room:
             if final or action != 'stay_quiet':
                 self.record_decision_event(
                     'decision', seat=guest.id, utterance=utterance, action=action,
-                    transcript_stage='final' if final else 'partial', circuit_was_speaking=speaking,
+                    transcript_stage='final' if final else 'partial', agent_was_speaking=speaking,
                     model_choice=choice, model_score=probability, correction_score=correction, decision_ms=elapsed,
                     new_request_score=new_request_score,
                     direct_address_score=direct_address,
@@ -618,7 +618,7 @@ class Room:
         exchange.ready = True
         exchange.reply_completed = False
         exchange.latest_reply = text
-        self.append_line('Circuit', text)
+        self.append_line('Agent', text)
 
     def forward_native_audio(self, exchange, message):
         if not exchange.ready or exchange.reply_completed:
@@ -657,7 +657,7 @@ class Room:
             if exchange.provisional:
                 self.reject_early_route(exchange)
                 return
-            self.notice('Circuit heard the room, but the Sarvam voice session returned no reply.')
+            self.notice('Agent heard the room, but the Sarvam voice session returned no reply.')
             self.record_decision_event(
                 'reply_timed_out', seat=exchange.owner.id, voice_turn=exchange.generation,
                 sdk_user_transcript_received=bool(exchange.native_request),
@@ -726,11 +726,11 @@ class Room:
 
         context = '\n'.join(f"{line['speaker']}: {line['text']}" for line in list(self.timeline)[-20:])[-4500:]
         options = {}
-        if values.get('CIRCUIT_CONTEXT_VARIABLES') == '1':
-            options['agent_variables'] = {'circuit_room_context': context}
+        if values.get('AGENT_CONTEXT_VARIABLES') == '1':
+            options['agent_variables'] = {'agent_room_context': context}
         config = InteractionConfig(
             org_id=values['SARVAM_ORG_ID'], workspace_id=values['SARVAM_WORKSPACE_ID'],
-            app_id=values['SARVAM_APP_ID'], user_identifier=f'circuit-{secrets.token_hex(6)}',
+            app_id=values['SARVAM_APP_ID'], user_identifier=f'agent-{secrets.token_hex(6)}',
             user_identifier_type=UserIdentifierType.CUSTOM, interaction_type=InteractionType.CALL,
             version=int(values['SARVAM_APP_VERSION']) if values.get('SARVAM_APP_VERSION') else None,
             sample_rate=RATE, initial_bot_message='Hi.', **options,
@@ -794,7 +794,7 @@ class Room:
         except Exception as error:
             LOG.warning('Samvaad connection failed during %s (%s)', startup_phase, type(error).__name__)
             if self.exchange is exchange and exchange.turn_started is not None:
-                self.notice('Circuit’s Sarvam voice session could not continue.')
+                self.notice('Agent’s Sarvam voice session could not continue.')
         finally:
             await agent.stop()
             if self.exchange is exchange:
@@ -809,10 +809,10 @@ class Room:
 
 @asynccontextmanager
 async def lifespan(app):
-    values = load_config('CIRCUIT_MEMORY_TOOL_KEY', 'CIRCUIT_PHONE_ROOM')
+    values = load_config('AGENT_MEMORY_TOOL_KEY', 'AGENT_PHONE_ROOM')
     if not values.get('SARVAM_MODEL_API_KEY'):
         raise RuntimeError('Add SARVAM_MODEL_API_KEY to .env')
-    log_path = os.environ.get('CIRCUIT_DECISION_LOG')
+    log_path = os.environ.get('AGENT_DECISION_LOG')
     log_file = Path(log_path).open('a', encoding='utf-8', buffering=1) if log_path else nullcontext()
     with log_file as decision_log:
         async with httpx.AsyncClient(base_url='https://api.sarvam.ai', timeout=2,
@@ -821,18 +821,18 @@ async def lifespan(app):
             app.state.room = room
             app.state.phone_room = None
             phone_task = None
-            if phone_name := values.get('CIRCUIT_PHONE_ROOM'):
+            if phone_name := values.get('AGENT_PHONE_ROOM'):
                 from phone_bridge import LIVEKIT_SETTINGS, connect
 
                 values.update(load_config(*LIVEKIT_SETTINGS))
                 if any(not values.get(name) for name in LIVEKIT_SETTINGS):
-                    raise RuntimeError('Add LiveKit credentials to run CIRCUIT_PHONE_ROOM')
+                    raise RuntimeError('Add LiveKit credentials to run AGENT_PHONE_ROOM')
 
                 def register_phone_room(phone_room):
                     app.state.phone_room = phone_room
 
                 phone_task = room.run(connect(values, phone_name, client, decision_log, register_room=register_phone_room))
-            print(f'Circuit room path: /#room={room.key}', flush=True)
+            print(f'Agent room path: /#room={room.key}', flush=True)
             try:
                 yield
             finally:
@@ -852,7 +852,7 @@ app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None
 async def room_memory(body: MemoryRequest, request: Request, response: Response):
     state = request.app.state
     room = state.room
-    key = state.memory_tool_key if room is None else room.values.get('CIRCUIT_MEMORY_TOOL_KEY')
+    key = state.memory_tool_key if room is None else room.values.get('AGENT_MEMORY_TOOL_KEY')
     if not key:
         raise HTTPException(status_code=404)
     actual = request.headers.get('Authorization', '').encode()
@@ -872,7 +872,7 @@ async def index():
     web = ROOT / 'web'
     page = (web / 'index.html').read_text(encoding='utf-8')
     script = (web / 'room.js').read_text(encoding='utf-8')
-    return HTMLResponse(page.replace('<!-- Circuit join script -->', f'<script>\n{script}\n</script>', 1),
+    return HTMLResponse(page.replace('<!-- Agent join script -->', f'<script>\n{script}\n</script>', 1),
                         headers={'Cache-Control': 'no-store'})
 
 
@@ -881,8 +881,8 @@ async def join_fallback():
     return HTMLResponse(
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>Open Circuit in your browser</title>'
-        '<main><h1>Circuit could not start</h1>'
+        '<title>Open Agent in your browser</title>'
+        '<main><h1>Agent could not start</h1>'
         '<p>The voice room needs JavaScript. Open your original invite in Chrome or Safari '
         'and allow JavaScript for the page.</p></main></html>',
         headers={'Cache-Control': 'no-store'},
@@ -900,7 +900,7 @@ async def assets(name: str):
 
 @app.get('/health')
 async def health():
-    return {'room': 'circuit', 'people': len(app.state.room.guests)}
+    return {'room': 'agent', 'people': len(app.state.room.guests)}
 
 
 async def send_room(socket, guest):

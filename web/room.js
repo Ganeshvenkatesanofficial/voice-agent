@@ -39,7 +39,7 @@ function line(entry) {
   const name = document.createElement('strong');
   const text = document.createElement('p');
   turn.className = 'turn';
-  turn.toggleAttribute('data-agent', entry.speaker === 'Circuit');
+  turn.toggleAttribute('data-agent', entry.speaker === 'Agent');
   name.textContent = entry.speaker;
   text.textContent = entry.text;
   turn.append(name, text);
@@ -61,7 +61,7 @@ function end(state, error = '') {
   element('transcript').querySelectorAll('.turn').forEach((item) => item.remove());
   element('empty').hidden = false;
   element('activity').textContent = '';
-  element('circuit-card').dataset.state = 'quiet';
+  element('agent-card').dataset.state = 'quiet';
   element('agent-state').textContent = 'Joins when you enter';
   connectionLabel(error ? 'Disconnected' : 'Ready to join');
   renderPeople([], null);
@@ -99,8 +99,8 @@ function receive(state, payload) {
     element('activity').textContent = event.text;
   } else if (event.type === 'clear') {
     state.audio?.port.postMessage(event);
-  } else if (event.type === 'circuit') {
-    element('circuit-card').dataset.state = event.state;
+  } else if (event.type === 'agent') {
+    element('agent-card').dataset.state = event.state;
     element('agent-state').textContent = {
       quiet: 'Listening to the room',
       starting: `Getting ready to answer ${event.with}`,

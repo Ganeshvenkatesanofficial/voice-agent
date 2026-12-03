@@ -1,4 +1,4 @@
-"""Run Circuit as a participant in one private LiveKit phone test room."""
+"""Run Agent as a participant in one private LiveKit phone test room."""
 
 import argparse
 import asyncio
@@ -29,7 +29,7 @@ class PhoneRoom(Room):
         self.cleared_generation = 0
 
     def broadcast(self, content, exclude=None):
-        # LiveKit already carries audio between the humans. Only publish Circuit's voice.
+        # LiveKit already carries audio between the humans. Only publish Agent's voice.
         if isinstance(content, bytes) and content[0] == ASSISTANT_ID:
             _, generation, rate = struct.unpack_from('<BII', content)
             if generation > self.cleared_generation:
@@ -59,7 +59,7 @@ class PhoneRoom(Room):
     async def listen(self, track, name):
         guest = self.add(name)
         if guest is None:
-            LOG.warning('No Circuit seat available for %s', name)
+            LOG.warning('No Agent seat available for %s', name)
             return
         stream = None
         transcriber = self.run(self.transcribe(guest))
@@ -130,15 +130,15 @@ async def connect(values, room_name, client, decision_log, *, register_room=None
         disconnected.set()
 
     token = (api.AccessToken(values['LIVEKIT_API_KEY'], values['LIVEKIT_API_SECRET'])
-             .with_identity('circuit')
-             .with_name('Circuit')
+             .with_identity('agent')
+             .with_name('Agent')
              .with_grants(api.VideoGrants(room_join=True, room=room_name))
              .to_jwt())
     try:
         await live_room.connect(values['LIVEKIT_URL'], token)
-        track = rtc.LocalAudioTrack.create_audio_track('Circuit', source)
+        track = rtc.LocalAudioTrack.create_audio_track('Agent', source)
         await live_room.local_participant.publish_track(track)
-        LOG.info('Circuit is ready in LiveKit room %s', room_name)
+        LOG.info('Agent is ready in LiveKit room %s', room_name)
         async with asyncio.TaskGroup() as tasks:
             playback = tasks.create_task(pilot.speak())
             await disconnected.wait()
@@ -159,10 +159,10 @@ async def connect(values, room_name, client, decision_log, *, register_room=None
 
 
 def phone_settings(*, memory=False):
-    values = load_config(*LIVEKIT_SETTINGS, 'CIRCUIT_PHONE_ROOM', 'CIRCUIT_MEMORY_TOOL_KEY')
+    values = load_config(*LIVEKIT_SETTINGS, 'AGENT_PHONE_ROOM', 'AGENT_MEMORY_TOOL_KEY')
     required = (*LIVEKIT_SETTINGS, 'SARVAM_MODEL_API_KEY')
     if memory:
-        required += ('CIRCUIT_MEMORY_TOOL_KEY',)
+        required += ('AGENT_MEMORY_TOOL_KEY',)
     missing = [name for name in required if not values.get(name)]
     if missing:
         raise SystemExit('Missing phone test configuration: ' + ', '.join(missing))
@@ -171,7 +171,7 @@ def phone_settings(*, memory=False):
 
 @asynccontextmanager
 async def phone_resources(values):
-    log_path = os.environ.get('CIRCUIT_DECISION_LOG')
+    log_path = os.environ.get('AGENT_DECISION_LOG')
     log_file = Path(log_path).open('a', encoding='utf-8', buffering=1) if log_path else nullcontext()
     with log_file as decision_log:
         async with httpx.AsyncClient(base_url='https://api.sarvam.ai', timeout=2,
@@ -188,10 +188,10 @@ async def main(room_name):
 @asynccontextmanager
 async def memory_lifespan(app):
     values = phone_settings(memory=True)
-    room_name = values.get('CIRCUIT_PHONE_ROOM') or 'circuit-phone-test'
+    room_name = values.get('AGENT_PHONE_ROOM') or 'agent-phone-test'
     app.state.room = None
     app.state.phone_room = None
-    app.state.memory_tool_key = values['CIRCUIT_MEMORY_TOOL_KEY']
+    app.state.memory_tool_key = values['AGENT_MEMORY_TOOL_KEY']
 
     def register_room(room):
         app.state.phone_room = room
@@ -211,7 +211,7 @@ memory_app.post('/tools/room-memory')(room_memory)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--room', default='circuit-phone-test', help='Room named in the LiveKit dispatch rule')
+    parser.add_argument('--room', default='agent-phone-test', help='Room named in the LiveKit dispatch rule')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
     asyncio.run(main(args.room))

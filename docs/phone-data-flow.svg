@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1506 768" width="1506" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">Circuit phone call data flow</title>
-<desc id="diagram-desc">Callers join a LiveKit SIP conference. Circuit transcribes each caller, stores transcript lines in memory, classifies turns, and sends the selected caller audio to Samvaad. Samvaad can retrieve transcript excerpts through Circuit and returns reply audio for everyone on the call.</desc>
+<title id="diagram-title">Agent phone call data flow</title>
+<desc id="diagram-desc">Callers join a LiveKit SIP conference. Agent transcribes each caller, stores transcript lines in memory, classifies turns, and sends the selected caller audio to Samvaad. Samvaad can retrieve transcript excerpts through Agent and returns reply audio for everyone on the call.</desc>
 <defs><pattern id="hatch-client" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#c92a2a" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-platform" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#1971c2" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-runtime" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#2f9e44" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-worker" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#e8590c" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-external" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#5f3dc4" stroke-opacity=".22" stroke-width="1.4"/></pattern></defs>
 <rect width="1506" height="768" fill="#fffefa"/>
 <g font-family="Comic Sans MS, Chalkboard SE, Trebuchet MS, sans-serif">
-<text x="48" y="65.4" fill="#252736" text-anchor="start" font-size="40" font-weight="700">Circuit phone call data flow</text>
+<text x="48" y="65.4" fill="#252736" text-anchor="start" font-size="40" font-weight="700">Agent phone call data flow</text>
 <rect x="651" y="200" width="297" height="544" rx="22" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="9 7"/>
-<text x="661" y="223.7" fill="#495057" text-anchor="start" font-size="15" font-weight="700">CIRCUIT BACKEND</text>
+<text x="661" y="223.7" fill="#495057" text-anchor="start" font-size="15" font-weight="700">AGENT BACKEND</text>
 <text x="1214" y="108.7" fill="#5f3dc4" text-anchor="start" font-size="15" font-weight="700">SARVAM</text>
 <rect x="48" y="273" width="176" height="114" rx="13" fill="#ffc9c9" fill-opacity=".38"/>
 <rect x="48" y="273" width="176" height="114" rx="13" fill="url(#hatch-client)"/>
@@ -52,7 +52,7 @@
 <path d="M688.4,308.8 L694.0,311.6 L688.9,315.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M694.8,313.7 L699.4,313.8" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M695.5,315.4 L700.7,315.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="718" y="316.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Circuit worker</text>
+<text x="718" y="316.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Agent worker</text>
 <text x="718" y="342.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Python / FastAPI</text>
 <text x="718" y="362.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Routes the active turn</text>
 <rect x="1214" y="120" width="244" height="95" rx="13" fill="#e5dbff" fill-opacity=".38"/>

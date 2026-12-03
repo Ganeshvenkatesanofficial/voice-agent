@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit · Voice room</title>
+  <link rel="stylesheet" href="/assets/room.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Circuit</div>
+      <div id="connection" class="connection"><span></span><span id="connection-text">Ready to join</span></div>
+    </header>
+    <div class="room-grid">
+      <section class="stage" aria-labelledby="room-title">
+        <div class="stage-head">
+          <h1 id="room-title">Voice room</h1>
+          <span id="count" class="count" hidden></span>
+        </div>
+        <div class="circuit-card" data-state="quiet" id="circuit-card">
+          <div class="orbit" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <div><strong>Circuit</strong><p id="agent-state" aria-live="polite">Joins when you enter</p></div>
+        </div>
+        <ul class="people" id="people" aria-label="Participants"></ul>
+        <form id="join-form" class="join" action="/join" method="post">
+          <label for="name">Your name</label>
+          <div class="join-row"><input id="name" name="name" required maxlength="32" autocomplete="given-name" placeholder="Enter your name"><button class="primary" type="submit">Join room</button></div>
+          <p class="mic-note">Circuit transcribes the room while you’re connected.</p>
+          <noscript><p class="notice" data-error>Open the original invite in a browser with JavaScript enabled.</p></noscript>
+        </form>
+        <div id="controls" class="controls" hidden>
+          <button id="mute" type="button">Enable mic</button>
+          <button id="invite" type="button">Copy invite</button>
+          <button id="leave" class="leave" type="button">Leave</button>
+        </div>
+        <p id="notice" class="notice" role="status"></p>
+      </section>
+      <section class="transcript" aria-labelledby="transcript-title">
+        <header><h2 id="transcript-title">Conversation</h2></header>
+        <div id="transcript" class="lines" tabindex="0" aria-label="Live transcript" role="log">
+          <p id="empty">The transcript appears here as people speak.</p>
+        </div>
+        <p class="activity" id="activity" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <!-- Circuit join script -->
+</body>
+</html>

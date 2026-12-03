@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1506 768" width="1506" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Circuit phone call data flow</title>
+<desc id="diagram-desc">Callers join a LiveKit SIP conference. Circuit transcribes each caller, stores transcript lines in memory, classifies turns, and sends the selected caller audio to Samvaad. Samvaad can retrieve transcript excerpts through Circuit and returns reply audio for everyone on the call.</desc>
+<defs><pattern id="hatch-client" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#c92a2a" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-platform" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#1971c2" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-runtime" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#2f9e44" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-worker" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#e8590c" stroke-opacity=".22" stroke-width="1.4"/></pattern><pattern id="hatch-external" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M 0,0 V 8" stroke="#5f3dc4" stroke-opacity=".22" stroke-width="1.4"/></pattern></defs>
+<rect width="1506" height="768" fill="#fffefa"/>
+<g font-family="Comic Sans MS, Chalkboard SE, Trebuchet MS, sans-serif">
+<text x="48" y="65.4" fill="#252736" text-anchor="start" font-size="40" font-weight="700">Circuit phone call data flow</text>
+<rect x="651" y="200" width="297" height="544" rx="22" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="661" y="223.7" fill="#495057" text-anchor="start" font-size="15" font-weight="700">CIRCUIT BACKEND</text>
+<text x="1214" y="108.7" fill="#5f3dc4" text-anchor="start" font-size="15" font-weight="700">SARVAM</text>
+<rect x="48" y="273" width="176" height="114" rx="13" fill="#ffc9c9" fill-opacity=".38"/>
+<rect x="48" y="273" width="176" height="114" rx="13" fill="url(#hatch-client)"/>
+<rect x="48" y="273" width="176" height="114" rx="13" fill="none" stroke="#c92a2a" stroke-width="2"/>
+<rect x="49.3" y="272" width="175" height="115.2" rx="13" fill="none" stroke="#c92a2a" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M69.5,299.0 L83.2,298.7 L84.6,301.0 L84.9,319.6 L83.6,322.3 L70.2,322.5 L68.3,319.8 L68.2,300.6 L70.3,298.4" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71.3,300.1 L83.4,299.5 L85.9,302.5 L86.2,320.7 L83.8,322.6 L70.5,323.3 L69.5,320.9 L68.4,302.1 L71.0,300.4" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M74.6,318.0 L77.8,317.6" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76.4,318.5 L78.9,319.0" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="105" y="316.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Callers</text>
+<text x="105" y="342.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Handsets</text>
+<rect x="365" y="273" width="174" height="114" rx="13" fill="#a5d8ff" fill-opacity=".38"/>
+<rect x="365" y="273" width="174" height="114" rx="13" fill="url(#hatch-platform)"/>
+<rect x="365" y="273" width="174" height="114" rx="13" fill="none" stroke="#1971c2" stroke-width="2"/>
+<rect x="366.3" y="272" width="173" height="115.2" rx="13" fill="none" stroke="#1971c2" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M386.5,299.1 L392.4,298.4 L393.2,306.2 L385.7,305.6 L385.7,298.4" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M387.6,299.5 L394.6,299.4 L394.4,306.5 L387.2,307.1 L387.2,300.0" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M401.0,298.5 L407.7,298.5 L407.5,306.6 L400.6,306.1 L400.4,298.4" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M401.8,300.4 L409.2,300.3 L409.0,307.2 L402.6,307.3 L401.5,300.3" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.2,313.7 L400.8,313.8 L401.5,320.6 L394.0,321.0 L393.9,313.7" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M394.5,315.3 L402.3,314.9 L401.7,322.2 L394.7,322.0 L395.5,315.3" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M388.6,306.0 L389.2,309.9 L404.6,309.6 L404.4,306.0" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M390.4,307.6 L390.2,310.8 L406.1,310.8 L406.6,307.4" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M396.6,309.9 L396.9,313.7" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M397.9,310.6 L398.6,315.4" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="422" y="316.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">LiveKit</text>
+<text x="422" y="342.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">SIP room</text>
+<rect x="661" y="239" width="239" height="354" rx="13" fill="#b2f2bb" fill-opacity=".38"/>
+<rect x="661" y="239" width="239" height="354" rx="13" fill="url(#hatch-runtime)"/>
+<rect x="661" y="239" width="239" height="354" rx="13" fill="none" stroke="#2f9e44" stroke-width="2"/>
+<rect x="662.3" y="238" width="238" height="355.2" rx="13" fill="none" stroke="#2f9e44" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M683.2,303.4 L703.9,303.6 L704.0,318.5 L683.1,318.2 L682.8,303.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M683.6,304.2 L705.0,304.3 L704.6,318.9 L683.4,318.4 L684.3,304.6" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.1,299.5 L687.8,302.9" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.4,299.5 L688.6,303.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M697.6,299.5 L698.5,303.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M698.4,299.6 L698.5,304.6" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.6,318.2 L688.0,322.2" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M689.6,318.6 L688.4,322.6" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M697.9,317.5 L698.6,321.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M699.3,319.0 L698.4,322.9" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.4,307.6 L693.0,310.6 L688.3,314.0" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.4,308.8 L694.0,311.6 L688.9,315.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M694.8,313.7 L699.4,313.8" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M695.5,315.4 L700.7,315.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="718" y="316.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Circuit worker</text>
+<text x="718" y="342.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Python / FastAPI</text>
+<text x="718" y="362.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Routes the active turn</text>
+<rect x="1214" y="120" width="244" height="95" rx="13" fill="#e5dbff" fill-opacity=".38"/>
+<rect x="1214" y="120" width="244" height="95" rx="13" fill="url(#hatch-external)"/>
+<rect x="1214" y="120" width="244" height="95" rx="13" fill="none" stroke="#5f3dc4" stroke-width="2"/>
+<rect x="1215.3" y="119" width="243" height="96.2" rx="13" fill="none" stroke="#5f3dc4" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M1234.0,157.5 L1237.5,157.5 L1240.5,149.5 L1244.6,164.9 L1249.4,147.5 L1253.4,161.0 L1256.5,157.0 L1260.0,157.3" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1235.0,157.5 L1239.2,157.8 L1242.6,151.1 L1245.8,166.0 L1250.4,148.6 L1254.4,161.7 L1256.4,158.6 L1260.4,158.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1271" y="163.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Saaras v4</text>
+<text x="1271" y="189.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Realtime transcription</text>
+<rect x="1214" y="276" width="244" height="97" rx="13" fill="#e5dbff" fill-opacity=".38"/>
+<rect x="1214" y="276" width="244" height="97" rx="13" fill="url(#hatch-external)"/>
+<rect x="1214" y="276" width="244" height="97" rx="13" fill="none" stroke="#5f3dc4" stroke-width="2"/>
+<rect x="1215.3" y="275" width="243" height="98.2" rx="13" fill="none" stroke="#5f3dc4" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M1234.4,313.0 L1242.4,313.3 L1252.6,304.4 L1258.7,303.8" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1236.5,314.5 L1243.9,313.5 L1252.9,305.1 L1260.3,304.4" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1242.7,313.6 L1251.8,322.4 L1258.7,322.0" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1243.5,314.4 L1252.5,323.2 L1260.5,323.2" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1254.9,301.4 L1259.5,304.3 L1254.4,307.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1256.2,301.7 L1259.4,304.5 L1255.8,307.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1255.3,319.6 L1258.5,322.6 L1255.4,325.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1256.4,320.2 L1260.3,323.3 L1256.3,325.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1271" y="319.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Prism</text>
+<text x="1271" y="345.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Quiet, answer,</text>
+<text x="1271" y="365.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">queue, interrupt</text>
+<rect x="1214" y="432" width="244" height="158" rx="13" fill="#e5dbff" fill-opacity=".38"/>
+<rect x="1214" y="432" width="244" height="158" rx="13" fill="url(#hatch-external)"/>
+<rect x="1214" y="432" width="244" height="158" rx="13" fill="none" stroke="#5f3dc4" stroke-width="2"/>
+<rect x="1215.3" y="431" width="243" height="159.2" rx="13" fill="none" stroke="#5f3dc4" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M1235.5,480.5 L1256.8,480.4 L1256.6,495.5 L1246.4,495.2 L1240.2,500.4 L1240.5,494.9 L1234.8,494.8 L1234.5,480.2" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1235.6,480.5 L1258.0,480.4 L1258.0,496.2 L1246.5,495.4 L1240.5,501.5 L1241.2,496.1 L1236.1,495.8 L1235.4,480.9" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1239.4,486.8 L1252.4,486.7" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1241.6,487.8 L1252.5,488.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1240.5,491.5 L1248.1,491.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1241.1,491.7 L1249.1,491.9" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1271" y="496.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Samvaad</text>
+<text x="1271" y="522.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">Voice agent</text>
+<rect x="661" y="650" width="239" height="75" rx="13" fill="#ffe8cc" fill-opacity=".38"/>
+<rect x="661" y="650" width="239" height="75" rx="13" fill="url(#hatch-worker)"/>
+<rect x="661" y="650" width="239" height="75" rx="13" fill="none" stroke="#e8590c" stroke-width="2"/>
+<rect x="662.3" y="649" width="238" height="76.2" rx="13" fill="none" stroke="#e8590c" stroke-opacity=".28" stroke-width="1.1"/>
+<path d="M682.6,662.2 L696.5,661.4 L703.2,668.4 L702.6,684.6 L682.5,685.2 L683.6,662.4" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M684.6,662.5 L698.2,662.7 L704.1,669.0 L704.0,686.6 L683.9,686.3 L684.0,662.8" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M696.8,662.5 L697.1,667.7 L702.9,667.7" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M697.7,662.9 L697.4,669.2 L704.2,668.5" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M687.2,671.6 L698.9,672.2" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M687.7,673.3 L699.8,673.2" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M687.0,675.6 L698.8,676.3" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M687.8,677.5 L700.2,677.3" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M686.9,680.3 L695.7,680.0" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.0,681.1 L697.0,680.6" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="718" y="680.9" fill="#252736" text-anchor="start" font-size="23" font-weight="700">Transcript</text>
+<text x="718" y="706.6" fill="#252736" text-anchor="start" font-size="16" font-weight="500">In memory</text>
+<path d="M224.6,299.7 L364.7,299.7" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M225.6,300.4 L365.4,300.8" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M356.4,304.7 L364.5,300.6 L355.7,294.5" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M357.6,306.2 L366.4,300.7 L357.4,296.4" fill="none" stroke="#c92a2a" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="294" y="288.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">1. Call audio</text>
+<path d="M538.6,299.4 L660.4,300.6" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M539.8,300.8 L662.2,300.5" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M651.9,305.5 L660.8,300.5 L652.2,294.4" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M653.4,306.1 L661.7,300.6 L653.1,295.7" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="595" y="287.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">2. SIP tracks</text>
+<path d="M900.1,248.1 L1001.1,248.6 L1001.1,144.6 L1214.6,144.8" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900.5,249.6 L1002.1,249.5 L1001.9,145.6 L1214.8,145.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1205.5,150.4 L1214.2,144.8 L1205.0,139.8" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1206.5,150.9 L1214.7,146.0 L1205.7,141.1" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1105" y="136.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">3. Audio per caller</text>
+<path d="M1214.5,183.0 L983.5,183.0 L982.7,265.8 L900.1,265.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1214.6,183.7 L984.4,183.4 L983.6,267.5 L901.3,267.1" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M908.8,260.4 L899.6,265.8 L909.2,270.9" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M909.6,262.0 L901.1,266.6 L909.4,272.5" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1105" y="173.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">4. Transcript</text>
+<path d="M700.5,592.9 L699.5,649.6" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700.5,593.8 L700.9,651.3" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M694.8,640.7 L700.0,649.7 L704.6,641.6" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M696.3,641.9 L701.0,650.5 L706.1,642.1" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="764" y="616.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">5. Store lines</text>
+<path d="M900.0,307.6 L1213.5,306.7" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M901.1,308.3 L1214.9,308.2" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1205.7,312.2 L1214.5,306.4 L1205.7,301.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1206.5,312.8 L1214.7,308.5 L1206.3,303.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1057" y="296.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">6. Text + recent turns</text>
+<path d="M1214.6,349.5 L899.6,350.0" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1214.8,350.5 L900.8,351.5" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M908.2,345.5 L899.5,349.8 L909.2,354.7" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M909.2,345.8 L900.4,350.9 L909.9,355.4" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1057" y="340.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">7. Turn decision</text>
+<path d="M899.4,446.4 L1214.1,445.8" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900.6,446.8 L1215.3,446.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1204.7,450.9 L1214.0,445.4 L1205.1,440.7" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1206.5,451.6 L1215.0,447.1 L1206.3,441.6" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1057" y="436.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">8. Selected caller audio</text>
+<path d="M1214.6,498.8 L900.2,499.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1214.8,499.8 L900.4,500.6" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M908.7,494.2 L899.8,498.7 L908.6,503.9" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M909.2,494.4 L900.9,500.5 L909.5,505.1" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1057" y="489.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">8a. Recall request (optional)</text>
+<path d="M866.4,650.0 L865.7,593.3" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M866.9,650.8 L866.6,593.7" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M870.6,602.1 L866.0,592.5 L861.6,601.6" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872.5,602.6 L867.5,594.5 L862.6,603.0" fill="none" stroke="#e8590c" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="803" y="639.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">8b. Read lines</text>
+<path d="M900.1,547.6 L1213.7,547.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900.6,549.0 L1215.4,549.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1205.2,552.7 L1214.4,548.3 L1205.7,542.9" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1206.8,554.5 L1215.3,549.0 L1205.9,543.4" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1057" y="538.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">8c. Transcript excerpts</text>
+<path d="M1213.9,581.9 L900.1,581.9" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1215.5,583.2 L901.4,583.0" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M909.1,576.8 L900.2,582.3 L909.0,586.5" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M909.7,578.5 L901.0,582.5 L909.4,588.4" fill="none" stroke="#5f3dc4" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1057" y="573.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">9. Generated reply audio</text>
+<path d="M661.0,354.4 L538.6,355.0" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M661.7,356.3 L540.3,356.5" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548.2,350.3 L539.6,354.8 L548.0,359.8" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548.7,351.4 L540.0,355.8 L549.0,361.2" fill="none" stroke="#2f9e44" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="590" y="375.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">10. Reply track</text>
+<path d="M364.4,354.7 L223.8,355.2" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M366.2,356.2 L224.5,356.6" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M232.7,349.9 L223.4,355.1 L232.9,359.4" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M234.3,351.6 L224.8,356.0 L233.5,360.8" fill="none" stroke="#1971c2" stroke-width="1.65" opacity="0.34" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="294" y="375.6" fill="#252736" text-anchor="middle" font-size="16" font-weight="500">11. Spoken reply</text>
+</g>
+</svg>

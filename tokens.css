@@ -1,0 +1,18 @@
+:root {
+  --color-paper: #131514;
+  --color-panel: #1b1e1b;
+  --color-raised: #252924;
+  --color-ink: #f3f2e8;
+  --color-muted: #a9b0a4;
+  --color-line: #333a31;
+  --color-accent: #c9f083;
+  --color-accent-ink: #17210f;
+  --color-bloom: #232b19;
+  --color-error: #ffb0a3;
+  --font-display: 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-code: ui-monospace, 'SF Mono', monospace;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --dur-control: 140ms;
+}

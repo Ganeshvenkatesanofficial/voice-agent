@@ -49,7 +49,7 @@ ADDRESS_GREETING = {'hey', 'hi', 'hello', 'ஹே', 'ஹாய்', 'ஹலோ'}
 REQUEST_LEAD_INS = (('quick', 'question'), ('separate', 'question'), ('one', 'more', 'question'), ('by', 'the', 'way'))
 REQUEST_TAILS = (('if', 'you', 'can'), ('please',), ('thanks',), ('thank', 'you'))
 REQUEST_CRITICAL_WORDS = {'no', 'not', 'never', 'without', 'plus', 'minus', 'times', 'divided', 'multiplied',
-                          'नहीं', 'मत', 'बिना'}
+                          'இல்லை', 'வேண்டாம்', 'இல்லாமல்'}
 TRANSCRIPT_NUMBERS = {
     word: str(number)
     for number, word in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen '

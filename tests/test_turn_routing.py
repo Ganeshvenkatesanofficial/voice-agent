@@ -146,7 +146,7 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
     async def test_native_name_or_previous_request_does_not_unlock_playback(self):
         room, guest = self.speaking_room()
         room.begin_exchange(guest, [], 0, 'Agent, tell us a story about a mountain rescue.')
-        for transcript in ('सर्किट।', 'Agent, tell us a story about a lighthouse.'):
+        for transcript in ('ஏஜெண்ட்.', 'Agent, tell us a story about a lighthouse.'):
             room.exchange.native_request = transcript
             room.confirm_native_request(room.exchange)
             self.assertTrue(room.exchange.awaiting_user)
@@ -157,7 +157,7 @@ class TurnRoutingTest(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(room.exchange.awaiting_user)
 
     def test_same_request_can_omit_the_name_and_keep_indic_marks(self):
-        self.assertTrue(matches_request('सर्किट, कल की मीटिंग कितने बजे है?', 'कल की मीटिंग कितने बजे है।'))
+        self.assertTrue(matches_request('ஏஜெண்ட், நாளைய மீட்டிங் என்ன மணிக்கு?', 'நாளைய மீட்டிங் என்ன மணிக்கு.'))
 
     def test_queued_request_can_use_digits_in_the_sdk_transcript(self):
         self.assertTrue(matches_request('Agent, separate question, nine plus seven.', 'Separate question. 9 + 7.'))

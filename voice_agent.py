@@ -889,16 +889,16 @@ async def join_fallback():
     )
 
 
-@app.get('/assets/{name}')
-async def assets(name: str):
-    if name in {'room.js', 'audio-worklet.js', 'room.css', 'tokens.css'}:
-        return FileResponse(ROOT / 'web' / name)
-    return FileResponse(ROOT / 'web' / 'index.html', status_code=404)
-
-
 @app.get('/health')
 async def health():
     return {'room': 'agent', 'people': len(app.state.room.guests)}
+
+
+@app.get('/{name:path}', include_in_schema=False)
+async def web_asset(name: str):
+    if name in {'room.js', 'audio-worklet.js', 'room.css', 'tokens.css'}:
+        return FileResponse(ROOT / 'web' / name)
+    return FileResponse(ROOT / 'web' / 'index.html', status_code=404)
 
 
 async def send_room(socket, guest):

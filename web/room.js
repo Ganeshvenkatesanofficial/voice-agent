@@ -121,7 +121,7 @@ async function prepareAudio(state) {
   }
   state.context.resume().catch(() => {});
   if (!state.context.audioWorklet) throw Error('Audio is unavailable here. Open the HTTPS invite in Chrome or Safari.');
-  await state.context.audioWorklet.addModule('/assets/audio-worklet.js?v=2');
+  await state.context.audioWorklet.addModule('audio-worklet.js?v=2');
   if (connection !== state) return null;
   const audio = new AudioWorkletNode(state.context, 'room-audio', { outputChannelCount: [1] });
   state.audio = audio;

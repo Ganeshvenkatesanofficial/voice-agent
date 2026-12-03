@@ -891,9 +891,7 @@ async def join_fallback():
 
 @app.get('/assets/{name}')
 async def assets(name: str):
-    if name == 'tokens.css':
-        return FileResponse(ROOT / name)
-    if name in {'room.js', 'audio-worklet.js', 'room.css'}:
+    if name in {'room.js', 'audio-worklet.js', 'room.css', 'tokens.css'}:
         return FileResponse(ROOT / 'web' / name)
     return FileResponse(ROOT / 'web' / 'index.html', status_code=404)
 

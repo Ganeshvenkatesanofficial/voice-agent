@@ -15,7 +15,7 @@ button:disabled { opacity: .6; cursor: wait; }
 main { width: min(1100px, 100% - 40px); margin: 0 auto; padding: 34px 0; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 1.28rem; font-weight: 750; letter-spacing: -.045em; }
-.mark { width: 16px; height: 16px; border: 3px solid var(--color-accent); border-radius: 50%; border-left-color: transparent; rotate: -32deg; }
+.mark { width: 20px; height: 20px; color: var(--color-accent); flex-shrink: 0; }
 .connection { display: flex; align-items: center; gap: 7px; color: var(--color-muted); font: .72rem var(--font-code); white-space: nowrap; }
 .connection > span:first-child { width: 7px; height: 7px; border-radius: 50%; background: var(--color-muted); }
 .connection[data-online] > span:first-child { background: var(--color-accent); }
